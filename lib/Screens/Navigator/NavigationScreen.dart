@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../Widgets/SearchWidget.dart';
 import 'Tabs/News/NewsList.dart';
 import '../../Providers/ThemeProvider.dart';
 import '../../utilites/AppColors.dart';
@@ -28,7 +29,10 @@ class _NavigationScreenState extends State<NavigationScreen> {
             padding: const EdgeInsets.symmetric(horizontal:8.0),
             child: InkWell(
                 onTap: (){
-
+                  showSearch(
+                    context: context,
+                    delegate: NewsSearchDelegate(),
+                  );
                 },
                 child: Icon(Icons.search)),
           ),
