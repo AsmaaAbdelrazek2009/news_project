@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'Tabs/News/NewsList.dart';
 import '../../Providers/ThemeProvider.dart';
 import '../../utilites/AppColors.dart';
 import '../../utilites/AppTextStyles.dart';
+import 'Tabs/News/AppTabs.dart';
 
 class NavigationScreen extends StatefulWidget {
   const NavigationScreen({super.key});
@@ -21,7 +23,19 @@ class _NavigationScreenState extends State<NavigationScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text("General"),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal:8.0),
+            child: InkWell(
+                onTap: (){
+
+                },
+                child: Icon(Icons.search)),
+          ),
+        ],
       ),
+        body:
+        Apptabs(),
       drawer: buildDrawar(),
 
     );
